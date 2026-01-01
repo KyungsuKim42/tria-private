@@ -1,0 +1,13 @@
+{"time":"2026-01-01T06:48:40.610801306+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.1"}
+{"time":"2026-01-01T06:48:40.731094532+01:00","level":"WARN","msg":"featurechecker: GraphQL client is nil, skipping feature loading"}
+{"time":"2026-01-01T06:48:40.73120694+01:00","level":"INFO","msg":"stream: created new stream","id":"nfzaebet"}
+{"time":"2026-01-01T06:48:40.731345959+01:00","level":"INFO","msg":"handler: started","stream_id":"nfzaebet"}
+{"time":"2026-01-01T06:48:40.732041988+01:00","level":"INFO","msg":"stream: started","id":"nfzaebet"}
+{"time":"2026-01-01T06:48:40.732056743+01:00","level":"INFO","msg":"writer: started","stream_id":"nfzaebet"}
+{"time":"2026-01-01T06:48:40.732106853+01:00","level":"INFO","msg":"sender: started","stream_id":"nfzaebet"}
+{"time":"2026-01-01T06:48:40.73289895+01:00","level":"WARN","msg":"runupserter: server does not expand metric globs but the x_server_side_expand_glob_metrics setting is set; ignoring"}
+{"time":"2026-01-01T06:51:04.332746236+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-01-01T06:51:04.335373616+01:00","level":"INFO","msg":"stream: closing","id":"nfzaebet"}
+{"time":"2026-01-01T06:51:04.335409093+01:00","level":"INFO","msg":"handler: closed","stream_id":"nfzaebet"}
+{"time":"2026-01-01T06:51:04.335622843+01:00","level":"INFO","msg":"sender: closed","stream_id":"nfzaebet"}
+{"time":"2026-01-01T06:51:04.335643876+01:00","level":"INFO","msg":"stream: closed","id":"nfzaebet"}

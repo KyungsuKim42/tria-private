@@ -9,14 +9,14 @@ seed: 0
 amp: true
 
 # Checkpointing
-save_path: runs
-resume: true
+save_path: /work/ebi00860/tria_runs
+resume: false
 
 # Training
 num_iters: 120000
 sample_freq: 2000
 val_freq: 2000
-batch_size: 24
+batch_size: 36
 val_batch_size: 10
 num_workers: 8
 save_iters: [10000, 20000, 40000, 60000, 80000, 120000, 200000]

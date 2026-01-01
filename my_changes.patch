@@ -1,0 +1,251 @@
+diff --git a/conf/exp/small_musdb_2b.yml b/conf/exp/small_musdb_2b.yml
+index 6264e6a..f2eed7a 100644
+--- a/conf/exp/small_musdb_2b.yml
++++ b/conf/exp/small_musdb_2b.yml
+@@ -9,14 +9,14 @@ seed: 0
+ amp: true
+ 
+ # Checkpointing
+-save_path: runs
+-resume: true
++save_path: /work/ebi00860/tria_runs
++resume: false
+ 
+ # Training
+ num_iters: 120000
+ sample_freq: 2000
+ val_freq: 2000
+-batch_size: 24
++batch_size: 36
+ val_batch_size: 10
+ num_workers: 8
+ save_iters: [10000, 20000, 40000, 60000, 80000, 120000, 200000]
+diff --git a/conf/small_musdb_moises_2b.yml b/conf/small_musdb_moises_2b.yml
+index 620df25..842a0fb 100644
+--- a/conf/small_musdb_moises_2b.yml
++++ b/conf/small_musdb_moises_2b.yml
+@@ -152,4 +152,4 @@ Equalizer.eq_amount: [uniform, -1.0, 1.0]
+ FilteredNoise.prob: *tfm_prob
+ FilteredNoise.snr: [uniform, 10.0, 30.0]
+ FilteredNoise.eq_amount: [uniform, -1.0, 1.0]
+-FilteredNoise.n_bands: 6
++FilteredNoise.n_bands: 6
+\ No newline at end of file
+diff --git a/pretrained/tokenizer/dac/dac_44.1kHz_7.7kbps.pt b/pretrained/tokenizer/dac/dac_44.1kHz_7.7kbps.pt
+index 9056bb5..333ff54 100644
+--- a/pretrained/tokenizer/dac/dac_44.1kHz_7.7kbps.pt
++++ b/pretrained/tokenizer/dac/dac_44.1kHz_7.7kbps.pt
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:9ffa16e9cd52d67dadef026823403481930942f3fead32f44b75c4b60627246a
+-size 306721572
++oid sha256:95f8340a1ccb04d4eb9593fc54d21c7864a4dd929bc23fe4dd51fe8c107babd5
++size 306717833
+diff --git a/pretrained/tria/small_musdb_moises_2b/80000/extras.pt b/pretrained/tria/small_musdb_moises_2b/80000/extras.pt
+deleted file mode 100644
+index 681aac7..0000000
+--- a/pretrained/tria/small_musdb_moises_2b/80000/extras.pt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:1e18d9b8dbf5c5ff0d86aaf04d2af014960d97eeb396f7743e7595692ee31b68
+-size 344556763
+diff --git a/pretrained/tria/small_musdb_moises_2b/80000/model.pt b/pretrained/tria/small_musdb_moises_2b/80000/model.pt
+deleted file mode 100644
+index b4fb5ba..0000000
+--- a/pretrained/tria/small_musdb_moises_2b/80000/model.pt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:4e20c3850253ba7fb267440573137f4b6099cad1e437fcfd574b84d60138155c
+-size 172260091
+diff --git a/pretrained/tria/small_musdb_moises_2b/best/extras.pt b/pretrained/tria/small_musdb_moises_2b/best/extras.pt
+deleted file mode 100644
+index 681aac7..0000000
+--- a/pretrained/tria/small_musdb_moises_2b/best/extras.pt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:1e18d9b8dbf5c5ff0d86aaf04d2af014960d97eeb396f7743e7595692ee31b68
+-size 344556763
+diff --git a/pretrained/tria/small_musdb_moises_2b/best/model.pt b/pretrained/tria/small_musdb_moises_2b/best/model.pt
+deleted file mode 100644
+index b4fb5ba..0000000
+--- a/pretrained/tria/small_musdb_moises_2b/best/model.pt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:4e20c3850253ba7fb267440573137f4b6099cad1e437fcfd574b84d60138155c
+-size 172260091
+diff --git a/scripts/download/download_pretrained.sh b/scripts/download/download_pretrained.sh
+index e69de29..46f443a 100644
+--- a/scripts/download/download_pretrained.sh
++++ b/scripts/download/download_pretrained.sh
+@@ -0,0 +1,76 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++# Download pretrained assets needed by this repo *without* relying on Git LFS.
++#
++# Why: The upstream TRIA repo stores several .pt files in Git LFS, but GitHub can
++# block downloads if the repository exceeds its LFS quota. In that case, `git lfs pull`
++# returns HTTP 403 and you will not be able to fetch the files from that remote.
++#
++# This script focuses on the one file required for *training/inference to run*:
++# the DAC tokenizer checkpoint expected at:
++#   pretrained/tokenizer/dac/dac_44.1kHz_7.7kbps.pt
++#
++# The DAC weights are downloaded from descriptinc/descript-audio-codec releases.
++
++ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
++PRETRAINED_DIR="${ROOT_DIR}/pretrained"
++TOKENIZER_DIR="${PRETRAINED_DIR}/tokenizer/dac"
++TARGET_CKPT="${TOKENIZER_DIR}/dac_44.1kHz_7.7kbps.pt"
++
++mkdir -p "${TOKENIZER_DIR}"
++
++if [[ -f "${TARGET_CKPT}" ]]; then
++  echo "[download_pretrained] OK: ${TARGET_CKPT} already exists"
++  exit 0
++fi
++
++TMP_BASE="${TMPDIR:-${PRETRAINED_DIR}/.tmp}"
++mkdir -p "${TMP_BASE}"
++TMP="$(mktemp -d -p "${TMP_BASE}")"
++trap 'rm -rf "${TMP}"' EXIT
++
++SRC_URL="https://github.com/descriptinc/descript-audio-codec/releases/download/0.0.1/weights.pth"
++SRC_PTH="${TMP}/dac_weights.pth"
++
++echo "[download_pretrained] Downloading DAC checkpoint (~292MB) ..."
++if command -v curl >/dev/null 2>&1; then
++  curl -L --fail --retry 3 --retry-delay 2 -o "${SRC_PTH}" "${SRC_URL}"
++elif command -v wget >/dev/null 2>&1; then
++  wget -O "${SRC_PTH}" "${SRC_URL}"
++else
++  echo "[download_pretrained] ERROR: neither 'curl' nor 'wget' is available" >&2
++  exit 2
++fi
++
++echo "[download_pretrained] Converting to TRIA-compatible state_dict at ${TARGET_CKPT} ..."
++python - <<PY
++from pathlib import Path
++import torch
++
++src = Path("${SRC_PTH}")
++dst = Path("${TARGET_CKPT}")
++
++obj = torch.load(src, map_location="cpu")
++
++# Common patterns across checkpoints
++state = None
++if isinstance(obj, dict):
++    for k in ("state_dict", "model_state_dict", "model", "generator", "net"):
++        v = obj.get(k)
++        if isinstance(v, dict) and v:
++            state = v
++            break
++    if state is None and all(isinstance(k, str) for k in obj.keys()):
++        # Might already be a raw state_dict
++        state = obj
++
++if state is None or not isinstance(state, dict) or len(state) == 0:
++    raise RuntimeError(f"Unrecognized checkpoint format in {src}")
++
++dst.parent.mkdir(parents=True, exist_ok=True)
++torch.save(state, dst)
++print("wrote", dst)
++PY
++
++echo "[download_pretrained] Done."
+diff --git a/scripts/train.py b/scripts/train.py
+index ff8a407..bd4b4b6 100755
+--- a/scripts/train.py
++++ b/scripts/train.py
+@@ -21,6 +21,8 @@ from audiotools.ml.decorators import Tracker
+ from audiotools.ml.decorators import when
+ from torch.utils.tensorboard import SummaryWriter
+ 
++import wandb
++
+ import rich
+ from rich import pretty
+ from rich.traceback import install
+@@ -298,6 +300,11 @@ def val_loop(batch, state, accel):
+     for k, v in avg(acc_by_cb).items():
+         output[f"acc/codebook_{k}"] = v
+ 
++    # WandB logging for validation
++    if wandb.run is not None:
++        wandb.log({f"val/{k}": v.item() if hasattr(v, 'item') else v 
++                   for k, v in output.items()}, step=state.tracker.step)
++
+     return output
+ 
+ 
+@@ -417,6 +424,11 @@ def train_loop(state, batch, accel):
+     # Update seed offset
+     IDX_OFFSET += n_batch
+     
++    # WandB logging
++    if wandb.run is not None:
++        wandb.log({f"train/{k}": v.item() if hasattr(v, 'item') else v 
++                   for k, v in output.items()}, step=state.tracker.step)
++    
+     return {k: v for k, v in sorted(output.items())}
+ 
+ 
+@@ -526,12 +538,24 @@ def save_samples(
+     if state.tracker.step == 0:
+         audio_dict["signal"] = signal
+ 
++    # TensorBoard logging
+     for k, v in audio_dict.items():
+         for nb in range(v.batch_size):
+             v[nb].cpu().write_audio_to_tb(
+                 f"{k}/sample_{nb}.wav", writer, state.tracker.step
+             )
+ 
++    # WandB audio logging
++    if wandb.run is not None:
++        wandb_audio = {}
++        for k, v in audio_dict.items():
++            for nb in range(v.batch_size):
++                audio_np = v[nb].cpu().audio_data.squeeze().numpy()
++                wandb_audio[f"audio/{k}_sample_{nb}"] = wandb.Audio(
++                    audio_np, sample_rate=v.sample_rate, caption=f"{k} sample {nb}"
++                )
++        wandb.log(wandb_audio, step=state.tracker.step)
++
+ 
+ def validate(state, val_dataloader, accel):
+     for batch in val_dataloader:
+@@ -577,6 +601,17 @@ def train(
+         writer=writer, log_file=f"{save_path}/log.txt", rank=accel.local_rank
+     )
+ 
++    # Initialize WandB (rank 0 only)
++    use_wandb = accel.local_rank == 0 and os.getenv("WANDB_MODE", "online") != "disabled"
++    if use_wandb:
++        wandb.init(
++            project=os.getenv("WANDB_PROJECT", "tria"),
++            name=os.getenv("WANDB_RUN_NAME", f"tria-{Path(save_path).name}"),
++            config=args,
++            dir=save_path,
++            resume="allow",
++        )
++
+     state = load(args, accel, tracker, save_path)
+     
+     train_dataloader = accel.prepare_dataloader(
+@@ -632,6 +667,10 @@ def train(
+             if last_iter:
+                 break
+ 
++    # Finish WandB run
++    if use_wandb:
++        wandb.finish()
++
+ 
+ if __name__ == "__main__":
+     args = argbind.parse_args()

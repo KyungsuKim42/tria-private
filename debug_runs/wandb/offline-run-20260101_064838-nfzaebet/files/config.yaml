@@ -1,0 +1,1054 @@
+wandb_version: 1
+
+_wandb:
+  desc: null
+  value:
+    python_version: 3.10.19
+    cli_version: 0.23.1
+    framework: torch
+    is_jupyter_run: false
+    is_kaggle_kernel: false
+    start_time: 1767246519
+    t:
+      1:
+      - 1
+      - 105
+      2:
+      - 1
+      - 53
+      - 105
+      3:
+      - 4
+      - 13
+      - 16
+      - 37
+      - 42
+      - 61
+      4: 3.10.19
+      5: 0.23.1
+      13: linux-x86_64
+    e:
+      nadr0z1nkrcwu5lcsmqtr8wpk56fcaat:
+        os: Linux-5.14.0-570.58.1.el9_6.x86_64-x86_64-with-glibc2.34
+        python: CPython 3.10.19
+        started_at: '2026-01-01T05:48:38.441822Z'
+        args:
+        - --args.load
+        - conf/exp/debug_cpu.yml
+        program: /rwthfs/rz/cluster/home/ebi00860/git/tria/scripts/train.py
+        code_path: scripts/train.py
+        code_path_local: scripts/train.py
+        git:
+          remote_url: https://github.com/interactiveaudiolab/tria.git
+          commit: 1f1197bbdb66302ec7c88c71190b355ab648c0a1
+        root: /home/ebi00860/git/tria/debug_runs
+        host: login23-1.hpc.itc.rwth-aachen.de
+        executable: /home/ebi00860/miniforge3/envs/tria/bin/python
+        cpu_count: 96
+        cpu_count_logical: 96
+        disk:
+          /:
+            total: '52361691136'
+            used: '25979850752'
+        memory:
+          total: '540096425984'
+        slurm:
+          constraint: Rocky9
+          mpi_type: pmi2
+        writer_id: nadr0z1nkrcwu5lcsmqtr8wpk56fcaat
+AdamW.betas:
+  desc: null
+  value:
+  - 0.9
+  - 0.95
+AdamW.eps:
+  desc: null
+  value: 1.0e-08
+AdamW.weight_decay:
+  desc: null
+  value: 1.0e-06
+AdamW.amsgrad:
+  desc: null
+  value: false
+AdamW.maximize:
+  desc: null
+  value: false
+AdamW.capturable:
+  desc: null
+  value: false
+AdamW.differentiable:
+  desc: null
+  value: false
+amp:
+  desc: null
+  value: false
+ExponentialLR.gamma:
+  desc: null
+  value: 0.999996
+TRIA.codebook_size:
+  desc: null
+  value: 1024
+TRIA.n_codebooks:
+  desc: null
+  value: 9
+TRIA.n_feats:
+  desc: null
+  value: 2
+TRIA.n_channels:
+  desc: null
+  value: 64
+TRIA.n_heads:
+  desc: null
+  value: 8
+TRIA.n_layers:
+  desc: null
+  value: 2
+TRIA.mult:
+  desc: null
+  value: 1
+TRIA.p_dropout:
+  desc: null
+  value: 0.2
+TRIA.p_token_dropout:
+  desc: null
+  value: 0.0
+TRIA.bias:
+  desc: null
+  value: true
+TRIA.max_len:
+  desc: null
+  value: 1000
+TRIA.qk_norm:
+  desc: null
+  value: true
+TRIA.use_sdpa:
+  desc: null
+  value: true
+TRIA.interp:
+  desc: null
+  value: nearest
+TRIA.share_emb:
+  desc: null
+  value: true
+StemDataset.stems:
+  desc: null
+  value:
+  - drums
+train/StemDataset.stems:
+  desc: null
+  value:
+  - drums
+val/StemDataset.stems:
+  desc: null
+  value:
+  - drums
+StemDataset.sample_rate:
+  desc: null
+  value: 44100
+train/StemDataset.sample_rate:
+  desc: null
+  value: 44100
+val/StemDataset.sample_rate:
+  desc: null
+  value: 44100
+StemDataset.duration:
+  desc: null
+  value: 6.0
+train/StemDataset.duration:
+  desc: null
+  value: 6.0
+val/StemDataset.duration:
+  desc: null
+  value: 6.0
+StemDataset.n_examples:
+  desc: null
+  value: 1000
+train/StemDataset.n_examples:
+  desc: null
+  value: 10
+val/StemDataset.n_examples:
+  desc: null
+  value: 4
+StemDataset.num_channels:
+  desc: null
+  value: 1
+train/StemDataset.num_channels:
+  desc: null
+  value: 1
+val/StemDataset.num_channels:
+  desc: null
+  value: 1
+StemDataset.relative_path:
+  desc: null
+  value: ''
+train/StemDataset.relative_path:
+  desc: null
+  value: ''
+val/StemDataset.relative_path:
+  desc: null
+  value: ''
+StemDataset.strict:
+  desc: null
+  value: true
+train/StemDataset.strict:
+  desc: null
+  value: true
+val/StemDataset.strict:
+  desc: null
+  value: true
+StemDataset.with_replacement:
+  desc: null
+  value: false
+train/StemDataset.with_replacement:
+  desc: null
+  value: true
+val/StemDataset.with_replacement:
+  desc: null
+  value: false
+StemDataset.shuffle_state:
+  desc: null
+  value: 0
+train/StemDataset.shuffle_state:
+  desc: null
+  value: 0
+val/StemDataset.shuffle_state:
+  desc: null
+  value: 0
+StemDataset.salience_num_tries:
+  desc: null
+  value: 8
+train/StemDataset.salience_num_tries:
+  desc: null
+  value: 8
+val/StemDataset.salience_num_tries:
+  desc: null
+  value: 8
+rhythm_features.sample_rate:
+  desc: null
+  value: 44100
+rhythm_features.n_bands:
+  desc: null
+  value: 2
+rhythm_features.n_mels:
+  desc: null
+  value: 80
+rhythm_features.window_length:
+  desc: null
+  value: 1024
+rhythm_features.hop_length:
+  desc: null
+  value: 512
+rhythm_features.normalize_quantile:
+  desc: null
+  value: 0.98
+rhythm_features.quantization_levels:
+  desc: null
+  value: 33
+rhythm_features.clamp_max:
+  desc: null
+  value: 50.0
+rhythm_features.eps:
+  desc: null
+  value: 1.0e-08
+rhythm_features.slow_ma_ms:
+  desc: null
+  value: null
+rhythm_features.post_smooth_ms:
+  desc: null
+  value: null
+rhythm_features.legacy_normalize:
+  desc: null
+  value: true
+BackgroundNoise.snr:
+  desc: null
+  value:
+  - uniform
+  - 10.0
+  - 30.0
+train/BackgroundNoise.snr:
+  desc: null
+  value:
+  - uniform
+  - 10.0
+  - 30.0
+val/BackgroundNoise.snr:
+  desc: null
+  value:
+  - uniform
+  - 10.0
+  - 30.0
+BackgroundNoise.sources:
+  desc: null
+  value: null
+train/BackgroundNoise.sources:
+  desc: null
+  value: null
+val/BackgroundNoise.sources:
+  desc: null
+  value: null
+BackgroundNoise.weights:
+  desc: null
+  value: null
+train/BackgroundNoise.weights:
+  desc: null
+  value: null
+val/BackgroundNoise.weights:
+  desc: null
+  value: null
+BackgroundNoise.eq_amount:
+  desc: null
+  value:
+  - const
+  - 1.0
+train/BackgroundNoise.eq_amount:
+  desc: null
+  value:
+  - const
+  - 1.0
+val/BackgroundNoise.eq_amount:
+  desc: null
+  value:
+  - const
+  - 1.0
+BackgroundNoise.n_bands:
+  desc: null
+  value: 3
+train/BackgroundNoise.n_bands:
+  desc: null
+  value: 3
+val/BackgroundNoise.n_bands:
+  desc: null
+  value: 3
+BackgroundNoise.name:
+  desc: null
+  value: null
+train/BackgroundNoise.name:
+  desc: null
+  value: null
+val/BackgroundNoise.name:
+  desc: null
+  value: null
+BackgroundNoise.prob:
+  desc: null
+  value: 1.0
+train/BackgroundNoise.prob:
+  desc: null
+  value: 1.0
+val/BackgroundNoise.prob:
+  desc: null
+  value: 1.0
+BackgroundNoise.loudness_cutoff:
+  desc: null
+  value: null
+train/BackgroundNoise.loudness_cutoff:
+  desc: null
+  value: null
+val/BackgroundNoise.loudness_cutoff:
+  desc: null
+  value: null
+BandPass.low_cutoff:
+  desc: null
+  value:
+  - choice
+  - - 100
+    - 200
+    - 300
+    - 400
+    - 500
+    - 600
+    - 700
+    - 800
+    - 900
+    - 1000
+train/BandPass.low_cutoff:
+  desc: null
+  value:
+  - choice
+  - - 100
+    - 200
+    - 300
+    - 400
+    - 500
+    - 600
+    - 700
+    - 800
+    - 900
+    - 1000
+val/BandPass.low_cutoff:
+  desc: null
+  value:
+  - choice
+  - - 100
+    - 200
+    - 300
+    - 400
+    - 500
+    - 600
+    - 700
+    - 800
+    - 900
+    - 1000
+BandPass.high_cutoff:
+  desc: null
+  value:
+  - choice
+  - - 2000
+    - 2500
+    - 3000
+    - 3500
+    - 4000
+    - 4500
+    - 5000
+    - 5500
+    - 6000
+train/BandPass.high_cutoff:
+  desc: null
+  value:
+  - choice
+  - - 2000
+    - 2500
+    - 3000
+    - 3500
+    - 4000
+    - 4500
+    - 5000
+    - 5500
+    - 6000
+val/BandPass.high_cutoff:
+  desc: null
+  value:
+  - choice
+  - - 2000
+    - 2500
+    - 3000
+    - 3500
+    - 4000
+    - 4500
+    - 5000
+    - 5500
+    - 6000
+BandPass.zeros:
+  desc: null
+  value: 2049
+train/BandPass.zeros:
+  desc: null
+  value: 2049
+val/BandPass.zeros:
+  desc: null
+  value: 2049
+BandPass.name:
+  desc: null
+  value: null
+train/BandPass.name:
+  desc: null
+  value: null
+val/BandPass.name:
+  desc: null
+  value: null
+BandPass.prob:
+  desc: null
+  value: 0.25
+train/BandPass.prob:
+  desc: null
+  value: 0.25
+val/BandPass.prob:
+  desc: null
+  value: 0.25
+Equalizer.eq_amount:
+  desc: null
+  value:
+  - uniform
+  - -1.0
+  - 1.0
+train/Equalizer.eq_amount:
+  desc: null
+  value:
+  - uniform
+  - -1.0
+  - 1.0
+val/Equalizer.eq_amount:
+  desc: null
+  value:
+  - uniform
+  - -1.0
+  - 1.0
+Equalizer.n_bands:
+  desc: null
+  value: 6
+train/Equalizer.n_bands:
+  desc: null
+  value: 6
+val/Equalizer.n_bands:
+  desc: null
+  value: 6
+Equalizer.name:
+  desc: null
+  value: null
+train/Equalizer.name:
+  desc: null
+  value: null
+val/Equalizer.name:
+  desc: null
+  value: null
+Equalizer.prob:
+  desc: null
+  value: 0.25
+train/Equalizer.prob:
+  desc: null
+  value: 0.25
+val/Equalizer.prob:
+  desc: null
+  value: 0.25
+FilteredNoise.snr:
+  desc: null
+  value:
+  - uniform
+  - 10.0
+  - 30.0
+train/FilteredNoise.snr:
+  desc: null
+  value:
+  - uniform
+  - 10.0
+  - 30.0
+val/FilteredNoise.snr:
+  desc: null
+  value:
+  - uniform
+  - 10.0
+  - 30.0
+FilteredNoise.eq_amount:
+  desc: null
+  value:
+  - uniform
+  - -1.0
+  - 1.0
+train/FilteredNoise.eq_amount:
+  desc: null
+  value:
+  - uniform
+  - -1.0
+  - 1.0
+val/FilteredNoise.eq_amount:
+  desc: null
+  value:
+  - uniform
+  - -1.0
+  - 1.0
+FilteredNoise.n_bands:
+  desc: null
+  value: 6
+train/FilteredNoise.n_bands:
+  desc: null
+  value: 6
+val/FilteredNoise.n_bands:
+  desc: null
+  value: 6
+FilteredNoise.name:
+  desc: null
+  value: null
+train/FilteredNoise.name:
+  desc: null
+  value: null
+val/FilteredNoise.name:
+  desc: null
+  value: null
+FilteredNoise.prob:
+  desc: null
+  value: 0.25
+train/FilteredNoise.prob:
+  desc: null
+  value: 0.25
+val/FilteredNoise.prob:
+  desc: null
+  value: 0.25
+HighPass.cutoff:
+  desc: null
+  value:
+  - choice
+  - - 50
+    - 100
+    - 250
+    - 500
+    - 1000
+train/HighPass.cutoff:
+  desc: null
+  value:
+  - choice
+  - - 50
+    - 100
+    - 250
+    - 500
+    - 1000
+val/HighPass.cutoff:
+  desc: null
+  value:
+  - choice
+  - - 50
+    - 100
+    - 250
+    - 500
+    - 1000
+HighPass.zeros:
+  desc: null
+  value: 51
+train/HighPass.zeros:
+  desc: null
+  value: 51
+val/HighPass.zeros:
+  desc: null
+  value: 51
+HighPass.name:
+  desc: null
+  value: null
+train/HighPass.name:
+  desc: null
+  value: null
+val/HighPass.name:
+  desc: null
+  value: null
+HighPass.prob:
+  desc: null
+  value: 1
+train/HighPass.prob:
+  desc: null
+  value: 1
+val/HighPass.prob:
+  desc: null
+  value: 1
+BaseTransform.keys:
+  desc: null
+  value: []
+train/BaseTransform.keys:
+  desc: null
+  value: []
+val/BaseTransform.keys:
+  desc: null
+  value: []
+BaseTransform.name:
+  desc: null
+  value: null
+train/BaseTransform.name:
+  desc: null
+  value: null
+val/BaseTransform.name:
+  desc: null
+  value: null
+BaseTransform.prob:
+  desc: null
+  value: 1.0
+train/BaseTransform.prob:
+  desc: null
+  value: 1.0
+val/BaseTransform.prob:
+  desc: null
+  value: 1.0
+LowPass.cutoff:
+  desc: null
+  value:
+  - choice
+  - - 4000
+    - 8000
+    - 16000
+train/LowPass.cutoff:
+  desc: null
+  value:
+  - choice
+  - - 4000
+    - 8000
+    - 16000
+val/LowPass.cutoff:
+  desc: null
+  value:
+  - choice
+  - - 4000
+    - 8000
+    - 16000
+LowPass.zeros:
+  desc: null
+  value: 51
+train/LowPass.zeros:
+  desc: null
+  value: 51
+val/LowPass.zeros:
+  desc: null
+  value: 51
+LowPass.name:
+  desc: null
+  value: null
+train/LowPass.name:
+  desc: null
+  value: null
+val/LowPass.name:
+  desc: null
+  value: null
+LowPass.prob:
+  desc: null
+  value: 1
+train/LowPass.prob:
+  desc: null
+  value: 1
+val/LowPass.prob:
+  desc: null
+  value: 1
+PitchShift.shift_semitones:
+  desc: null
+  value:
+  - uniform
+  - -6
+  - 6
+train/PitchShift.shift_semitones:
+  desc: null
+  value:
+  - uniform
+  - -6
+  - 6
+val/PitchShift.shift_semitones:
+  desc: null
+  value:
+  - uniform
+  - -6
+  - 6
+PitchShift.force_fast:
+  desc: null
+  value: true
+train/PitchShift.force_fast:
+  desc: null
+  value: true
+val/PitchShift.force_fast:
+  desc: null
+  value: true
+PitchShift.name:
+  desc: null
+  value: null
+train/PitchShift.name:
+  desc: null
+  value: null
+val/PitchShift.name:
+  desc: null
+  value: null
+PitchShift.prob:
+  desc: null
+  value: 1.0
+train/PitchShift.prob:
+  desc: null
+  value: 1.0
+val/PitchShift.prob:
+  desc: null
+  value: 1.0
+Reverb.drr:
+  desc: null
+  value:
+  - uniform
+  - 0.0
+  - 30.0
+train/Reverb.drr:
+  desc: null
+  value:
+  - uniform
+  - 0.0
+  - 30.0
+val/Reverb.drr:
+  desc: null
+  value:
+  - uniform
+  - 0.0
+  - 30.0
+Reverb.sources:
+  desc: null
+  value: null
+train/Reverb.sources:
+  desc: null
+  value: null
+val/Reverb.sources:
+  desc: null
+  value: null
+Reverb.weights:
+  desc: null
+  value: null
+train/Reverb.weights:
+  desc: null
+  value: null
+val/Reverb.weights:
+  desc: null
+  value: null
+Reverb.eq_amount:
+  desc: null
+  value:
+  - const
+  - 1.0
+train/Reverb.eq_amount:
+  desc: null
+  value:
+  - const
+  - 1.0
+val/Reverb.eq_amount:
+  desc: null
+  value:
+  - const
+  - 1.0
+Reverb.n_bands:
+  desc: null
+  value: 6
+train/Reverb.n_bands:
+  desc: null
+  value: 6
+val/Reverb.n_bands:
+  desc: null
+  value: 6
+Reverb.name:
+  desc: null
+  value: null
+train/Reverb.name:
+  desc: null
+  value: null
+val/Reverb.name:
+  desc: null
+  value: null
+Reverb.prob:
+  desc: null
+  value: 1.0
+train/Reverb.prob:
+  desc: null
+  value: 1.0
+val/Reverb.prob:
+  desc: null
+  value: 1.0
+Reverb.use_original_phase:
+  desc: null
+  value: false
+train/Reverb.use_original_phase:
+  desc: null
+  value: false
+val/Reverb.use_original_phase:
+  desc: null
+  value: false
+Reverb.offset:
+  desc: null
+  value: 0.0
+train/Reverb.offset:
+  desc: null
+  value: 0.0
+val/Reverb.offset:
+  desc: null
+  value: 0.0
+Reverb.duration:
+  desc: null
+  value: 1.0
+train/Reverb.duration:
+  desc: null
+  value: 1.0
+val/Reverb.duration:
+  desc: null
+  value: 1.0
+ShiftPhase.shift:
+  desc: null
+  value:
+  - uniform
+  - -3.141592653589793
+  - 3.141592653589793
+train/ShiftPhase.shift:
+  desc: null
+  value:
+  - uniform
+  - -3.141592653589793
+  - 3.141592653589793
+val/ShiftPhase.shift:
+  desc: null
+  value:
+  - uniform
+  - -3.141592653589793
+  - 3.141592653589793
+ShiftPhase.name:
+  desc: null
+  value: null
+train/ShiftPhase.name:
+  desc: null
+  value: null
+val/ShiftPhase.name:
+  desc: null
+  value: null
+ShiftPhase.prob:
+  desc: null
+  value: 0.25
+train/ShiftPhase.prob:
+  desc: null
+  value: 0.25
+val/ShiftPhase.prob:
+  desc: null
+  value: 0.25
+VolumeNorm.db:
+  desc: null
+  value:
+  - uniform
+  - -40
+  - -16
+train/VolumeNorm.db:
+  desc: null
+  value:
+  - uniform
+  - -40
+  - -16
+val/VolumeNorm.db:
+  desc: null
+  value:
+  - uniform
+  - -40
+  - -16
+VolumeNorm.prob:
+  desc: null
+  value: 0.25
+train/VolumeNorm.prob:
+  desc: null
+  value: 0.25
+val/VolumeNorm.prob:
+  desc: null
+  value: 0.25
+VolumeNorm.eps:
+  desc: null
+  value: 1.0e-12
+train/VolumeNorm.eps:
+  desc: null
+  value: 1.0e-12
+val/VolumeNorm.eps:
+  desc: null
+  value: 1.0e-12
+build_transform.prob:
+  desc: null
+  value: 1.0
+train/build_transform.prob:
+  desc: null
+  value: 1.0
+val/build_transform.prob:
+  desc: null
+  value: 1.0
+build_transform.names:
+  desc: null
+  value:
+  - Identity
+train/build_transform.names:
+  desc: null
+  value:
+  - BandPass
+  - ShiftPhase
+  - PitchShift
+  - Equalizer
+  - FilteredNoise
+val/build_transform.names:
+  desc: null
+  value:
+  - Identity
+resume:
+  desc: null
+  value: false
+tag:
+  desc: null
+  value: latest
+top_p:
+  desc: null
+  value: 0.85
+top_k:
+  desc: null
+  value: null
+temp:
+  desc: null
+  value: 1.0
+mask_temp:
+  desc: null
+  value: 10.5
+iterations:
+  desc: null
+  value: 8
+guidance_scale:
+  desc: null
+  value: 2.0
+causal_bias:
+  desc: null
+  value: 1.0
+seed:
+  desc: null
+  value: 0
+save_path:
+  desc: null
+  value: /home/ebi00860/git/tria/debug_runs
+num_iters:
+  desc: null
+  value: 2
+save_iters:
+  desc: null
+  value:
+  - 1
+  - 2
+sample_freq:
+  desc: null
+  value: 99999
+val_freq:
+  desc: null
+  value: 1
+batch_size:
+  desc: null
+  value: 2
+val_batch_size:
+  desc: null
+  value: 2
+num_workers:
+  desc: null
+  value: 0
+sample_idx:
+  desc: null
+  value:
+  - 0
+  - 1
+min_span_prop:
+  desc: null
+  value: 0.5
+max_span_prop:
+  desc: null
+  value: 0.75
+p_cfg_dropout:
+  desc: null
+  value: 0.8
+args.unknown:
+  desc: null
+  value: []
+sample_rate:
+  desc: null
+  value: 44100
+Tokenizer.name:
+  desc: null
+  value: dac
+TRIA.pos_enc:
+  desc: null
+  value: rope
+AdamW.lr:
+  desc: null
+  value: 0.0001
+StemDataset.loudness_cutoff:
+  desc: null
+  value: -24.0
+train/StemDataset.sources:
+  desc: null
+  value:
+  - manifests/musdb_hq/train.csv
+  - manifests/musdb_hq/test.csv
+train/StemDataset.source_weights:
+  desc: null
+  value:
+  - 0.89
+  - 0.11
+val/StemDataset.sources:
+  desc: null
+  value:
+  - manifests/musdb_hq/val.csv
+tfm_prob:
+  desc: null
+  value: 0.25
+args.debug:
+  desc: null
+  value: true
+args.load:
+  desc: null
+  value: conf/exp/debug_cpu.yml
+args.save:
+  desc: null
+  value: null

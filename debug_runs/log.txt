@@ -1,0 +1,104 @@
+[06:48:40] TRIA(                                                                   decorators.py:220
+             (adapter): Linear(in_features=2, out_features=64, bias=True)                           
+             (in_proj): Linear(in_features=128, out_features=64, bias=True)                         
+             (backbone): Transformer(                                                               
+               (layers): ModuleList(                                                                
+                 (0-1): 2 x TransformerBlock(                                                       
+                   (norm_1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)                   
+                   (self_attn): MultiheadAttention(                                                 
+                     (q_proj): Linear(in_features=64, out_features=64, bias=False)                  
+                     (k_proj): Linear(in_features=64, out_features=64, bias=False)                  
+                     (v_proj): Linear(in_features=64, out_features=64, bias=False)                  
+                     (o_proj): Linear(in_features=64, out_features=64, bias=False)                  
+                     (o_dropout): Dropout(p=0.2, inplace=False)                                     
+                     (qk_norm): QKNorm()                                                            
+                   )                                                                                
+                   (norm_2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)                   
+                   (mlp): MLP(                                                                      
+                     (mlp): Sequential(                                                             
+                       (0): Linear(in_features=64, out_features=64, bias=True)                      
+                       (1): GELU(approximate='none')                                                
+                       (2): Linear(in_features=64, out_features=64, bias=True)                      
+                       (3): Dropout(p=0.2, inplace=False)                                           
+                     )                                                                              
+                   )                                                                                
+                 )                                                                                  
+               )                                                                                    
+             )                                                                                      
+             (tokens_emb): Embedding(9216, 64)                                                      
+             (head): Linear(in_features=64, out_features=9216, bias=False)                          
+           )                                                                                        
+[06:48:53] Saving audio samples to TensorBoard                                     decorators.py:220
+[06:49:55] Saving to /rwthfs/rz/cluster/home/ebi00860/git/tria                     decorators.py:220
+           Best model so far                                                       decorators.py:220
+           ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ decorators.py:220
+           ┃                             Iteration 0                             ┃                  
+           ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                  
+                                            train                                                   
+                                            ╷                  ╷                                    
+             key                            │ value            │ mean                               
+           ╶────────────────────────────────┼──────────────────┼─────────────────╴                  
+             acc/codebook_5                 │   0.004630       │   0.004630                         
+             acc/codebook_8                 │   0.000000       │   0.000000                         
+             loss/codebook_5                │   0.324828       │   0.324828                         
+             loss/codebook_8                │   0.391639       │   0.391639                         
+             loss/cross_entropy             │   0.358234       │   0.358234                         
+             other/batch_size               │   0.000000       │   0.000000                         
+             other/grad_norm                │   0.031588       │   0.031588                         
+             other/learning_rate            │   0.000100       │   0.000100                         
+             time/train_loop                │  10.726877       │  10.726877                         
+                                            ╵                  ╵                                    
+                                             val                                                    
+                                           ╷                  ╷                                     
+             key                           │ value            │ mean                                
+           ╶───────────────────────────────┼──────────────────┼──────────────────╴                  
+             loss/cross_entropy            │   0.340035       │   0.349102                          
+             loss/codebook_5               │   0.326128       │   0.326128                          
+             loss/codebook_8               │   0.369181       │   0.379696                          
+             acc/codebook_5                │   0.000000       │   0.000000                          
+             acc/codebook_8                │   0.000000       │   0.000000                          
+             time/val_loop                 │   9.000157       │   8.904894                          
+             loss/codebook_3               │   0.310888       │   0.310888                          
+             acc/codebook_3                │   0.004831       │   0.004831                          
+                                           ╵                  ╵                                     
+           ⠹ Iteration (train) 1/2 ━━━━━━━━━━━━━━╸               0:01:12 / -:--:--                  
+           ⠹ Iteration (val)   0/2                               0:00:00 / 0:00:00                  
+[06:50:05] Saving audio samples to TensorBoard                                     decorators.py:220
+[06:51:04] Saving to /rwthfs/rz/cluster/home/ebi00860/git/tria                     decorators.py:220
+           Best model so far                                                       decorators.py:220
+           ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ decorators.py:220
+           ┃                             Iteration 1                             ┃                  
+           ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                  
+                                            train                                                   
+                                            ╷                  ╷                                    
+             key                            │ value            │ mean                               
+           ╶────────────────────────────────┼──────────────────┼─────────────────╴                  
+             acc/codebook_5                 │   0.004630       │   0.000000                         
+             acc/codebook_8                 │   0.000000       │   0.000000                         
+             loss/codebook_5                │   0.324828       │   0.000000                         
+             loss/codebook_8                │   0.391639       │   0.000000                         
+             loss/cross_entropy             │   0.221687       │   0.221687                         
+             other/batch_size               │   0.000000       │   0.000000                         
+             other/grad_norm                │   0.022895       │   0.022895                         
+             other/learning_rate            │   0.000100       │   0.000100                         
+             time/train_loop                │  10.194318       │  10.194318                         
+             acc/codebook_6                 │   0.000000       │   0.000000                         
+             acc/codebook_7                 │   0.000000       │   0.000000                         
+             loss/codebook_6                │   0.409169       │   0.409169                         
+             loss/codebook_7                │   0.034204       │   0.034204                         
+                                            ╵                  ╵                                    
+                                             val                                                    
+                                           ╷                  ╷                                     
+             key                           │ value            │ mean                                
+           ╶───────────────────────────────┼──────────────────┼──────────────────╴                  
+             loss/cross_entropy            │   0.340000       │   0.349037                          
+             loss/codebook_5               │   0.326061       │   0.326061                          
+             loss/codebook_8               │   0.369151       │   0.379620                          
+             acc/codebook_5                │   0.000000       │   0.000000                          
+             acc/codebook_8                │   0.000000       │   0.000000                          
+             time/val_loop                 │   8.943257       │   8.941658                          
+             loss/codebook_3               │   0.310849       │   0.310849                          
+             acc/codebook_3                │   0.004831       │   0.004831                          
+                                           ╵                  ╵                                     
+             Iteration (train) 2/2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:22 / 0:00:00                  
+           ⠹ Iteration (val)   0/2                               0:00:00 / 0:00:00                  

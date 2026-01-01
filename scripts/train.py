@@ -21,6 +21,8 @@ from audiotools.ml.decorators import Tracker
 from audiotools.ml.decorators import when
 from torch.utils.tensorboard import SummaryWriter
 
+import wandb
+
 import rich
 from rich import pretty
 from rich.traceback import install
@@ -298,6 +300,11 @@ def val_loop(batch, state, accel):
     for k, v in avg(acc_by_cb).items():
         output[f"acc/codebook_{k}"] = v
 
+    # WandB logging for validation
+    if wandb.run is not None:
+        wandb.log({f"val/{k}": v.item() if hasattr(v, 'item') else v 
+                   for k, v in output.items()}, step=state.tracker.step)
+
     return output
 
 
@@ -417,6 +424,11 @@ def train_loop(state, batch, accel):
     # Update seed offset
     IDX_OFFSET += n_batch
     
+    # WandB logging
+    if wandb.run is not None:
+        wandb.log({f"train/{k}": v.item() if hasattr(v, 'item') else v 
+                   for k, v in output.items()}, step=state.tracker.step)
+    
     return {k: v for k, v in sorted(output.items())}
 
 
@@ -526,11 +538,23 @@ def save_samples(
     if state.tracker.step == 0:
         audio_dict["signal"] = signal
 
+    # TensorBoard logging
     for k, v in audio_dict.items():
         for nb in range(v.batch_size):
             v[nb].cpu().write_audio_to_tb(
                 f"{k}/sample_{nb}.wav", writer, state.tracker.step
             )
+
+    # WandB audio logging
+    if wandb.run is not None:
+        wandb_audio = {}
+        for k, v in audio_dict.items():
+            for nb in range(v.batch_size):
+                audio_np = v[nb].cpu().audio_data.squeeze().numpy()
+                wandb_audio[f"audio/{k}_sample_{nb}"] = wandb.Audio(
+                    audio_np, sample_rate=v.sample_rate, caption=f"{k} sample {nb}"
+                )
+        wandb.log(wandb_audio, step=state.tracker.step)
 
 
 def validate(state, val_dataloader, accel):
@@ -576,6 +600,17 @@ def train(
     tracker = Tracker(
         writer=writer, log_file=f"{save_path}/log.txt", rank=accel.local_rank
     )
+
+    # Initialize WandB (rank 0 only)
+    use_wandb = accel.local_rank == 0 and os.getenv("WANDB_MODE", "online") != "disabled"
+    if use_wandb:
+        wandb.init(
+            project=os.getenv("WANDB_PROJECT", "tria"),
+            name=os.getenv("WANDB_RUN_NAME", f"tria-{Path(save_path).name}"),
+            config=args,
+            dir=save_path,
+            resume="allow",
+        )
 
     state = load(args, accel, tracker, save_path)
     
@@ -631,6 +666,10 @@ def train(
 
             if last_iter:
                 break
+
+    # Finish WandB run
+    if use_wandb:
+        wandb.finish()
 
 
 if __name__ == "__main__":
