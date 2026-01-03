@@ -10,7 +10,7 @@ amp: true
 
 # Checkpointing
 save_path: /work/ebi00860/tria_runs
-resume: false
+resume: true
 
 # Training
 num_iters: 120000
