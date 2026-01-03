@@ -47,7 +47,7 @@ LOADED = dict(
 # Pretrained models
 MODEL_ZOO = {
     "small_musdb_moises_2b": {
-        "checkpoint": "pretrained/tria/small_musdb_moises_2b/80000/model.pt",
+        "checkpoint": "pretrained/latest/model.pt",
         "model_cfg": {
             "codebook_size": 1024,
             "n_codebooks": 9,
